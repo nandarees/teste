@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mensagem para Luiz Eduardo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+  /* Reset simples */
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    font-family: 'Inter', sans-serif;
+    color: #2c3e50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .container {
+    background: white;
+    max-width: 480px;
+    width: 100%;
+    padding: 30px 35px;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(44, 62, 80, 0.15);
+    text-align: center;
+    user-select: none;
+  }
+
+  .message {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    min-height: 160px;
+    color: #34495e;
+    margin-bottom: 30px;
+  }
+
+  .btn-next {
+    background: linear-gradient(90deg, #6a11cb 0%, #e84393 100%);
+    border: none;
+    color: white;
+    padding: 14px 32px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    user-select: none;
+    box-shadow: 0 8px 15px rgba(232, 67, 147, 0.3);
+  }
+
+  .btn-next:hover:not(:disabled) {
+    background: linear-gradient(90deg, #e84393 0%, #6a11cb 100%);
+    box-shadow: 0 12px 20px rgba(194, 24, 91, 0.5);
+  }
+
+  .btn-next:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .icon {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    animation: pulse 1.4s infinite;
+    color: #6a11cb;
+    user-select: none;
+  }
+
+  .footer {
+    margin-top: 40px;
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    font-style: italic;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1);}
+    50% { transform: scale(1.3);}
+  }
+
+  /* Corações animados */
+  .hearts-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    color: #e84393cc;
+    opacity: 0.8;
+    animation-name: floatUp;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(100vh) scale(1) rotate(0deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-20vh) scale(1.5) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  .beijao {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #9b59b6;
+    text-shadow: 0 0 10px #8e44adcc;
+    margin-top: 30px;
+    user-select: none;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container" role="main" aria-live="polite" aria-atomic="true">
+  <div class="message" id="message">
+    <strong>Oi, meu bem!</strong><br><br>
+    Como a gente dormiu a tarde toda e agora tô sem sono, pensei:<br><br>
+    “Vou estudar, né? Tenho tanta coisa da faculdade pra aprender”<br>
+    Mas fiquei com preguiça e decidi deixar pra amanhã de manhã.<br><br>
+    Então, já que a mãe tá manjando o tal do JavaScript,<br>
+    Vou fazer gracinha <br>
+  
+  </div>
+  <div class="icon" id="icon" style="display:none;">❤️</div>
+  <button class="btn-next" id="btn">Próximo</button>
+  <div class="footer" id="footer" style="display:none;">
+    Feito por Fernanda vulgo esposa do meu marido.
+  </div>
+</div>
+
+<div class="hearts-container" id="heartsContainer" style="display:none;"></div>
+
+<script>
+  const message = document.getElementById('message');
+  const btn = document.getElementById('btn');
+  const icon = document.getElementById('icon');
+  const footer = document.getElementById('footer');
+  const heartsContainer = document.getElementById('heartsContainer');
+
+  const frases = [
+    { texto: `É surreal pq toda vez que a gente se vê e passa um tempinho junto, seja de qual maneira for, eu consigo me apaixonar por você de novo.`, tipo: 'icon', icon: '💌' },
+    { texto: 'Gostoso', tipo: 'texto' },
+    { texto: 'Cheiroso', tipo: 'texto' },
+    { texto: 'Lindo até quando tá dormindo de boca aberta', tipo: 'texto' },
+    { texto: 'Para de tomar banho e larga o serviço.', tipo: 'icon', icon: '' },
+    { texto: 'Bonito demais pra ficar se cansando com trabalho', tipo: 'icon', icon: '' },
+    { texto: 'tinha que ficar trancado em casa', tipo: 'icon', icon: '' },
+    { texto: 'hein hein hein.', tipo: 'icon', icon: '' },
+    { texto: 'Gatinha te ama demais da conta', tipo: 'icon', icon: '' },
+    { texto: ' Era pra ser em formato de carta mas eu ainda não sei fazer. Não vejo a hora da gente morar junto pra eu ficar fazendo essas bobeirinhas do seu lado rs.', tipo: 'final' }
+  ];
+
+  let etapa = 0;
+
+  function mostrarProxima() {
+    if (etapa >= frases.length) return;
+
+    const atual = frases[etapa];
+
+    if(atual.tipo === 'texto') {
+      icon.style.display = 'none';
+      message.innerHTML = atual.texto;
+      btn.style.display = 'inline-block';
+      btn.disabled = false;
+    } else if(atual.tipo === 'icon') {
+      message.innerHTML = atual.texto;
+      icon.textContent = atual.icon;
+      icon.style.display = 'block';
+      btn.style.display = 'inline-block'; // mantém o botão visível aqui
+      btn.disabled = false;
+    } else if(atual.tipo === 'final') {
+      icon.style.display = 'none';
+      btn.style.display = 'none';
+      message.innerHTML = atual.texto + '<br><br>❤️❤️❤️';
+      footer.style.display = 'block';
+      mostrarBeijao();
+      iniciarCoracoes();
+    }
+
+    etapa++;
+  }
+
+  btn.addEventListener('click', mostrarProxima);
+  icon.addEventListener('click', mostrarProxima);
+
+  function mostrarBeijao() {
+    const beijao = document.createElement('div');
+    beijao.classList.add('beijao');
+    beijao.textContent = 'Beijão, meu gatinho 💋';
+    document.querySelector('.container').appendChild(beijao);
+  }
+
+  function iniciarCoracoes() {
+    heartsContainer.style.display = 'block';
+    const quantidade = 50;
+
+    for(let i = 0; i < quantidade; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (5 + Math.random() * 6) + 's';
+      heart.style.fontSize = (14 + Math.random() * 22) + 'px';
+      heart.style.animationDelay = (Math.random() * 5) + 's';
+      heart.textContent = '❤️';
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 16000);
+    }
+
+    setTimeout(() => {
+      if(heartsContainer.style.display === 'block') {
+        iniciarCoracoes();
+      }
+    }, 16000);
+  }
+</script>
+
+</body>
+</html>
